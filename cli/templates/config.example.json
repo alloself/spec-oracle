@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "specSource": { "kind": "auto" },
+  "base": "origin/main",
+  "ids": { "pattern": "[A-Z][A-Z0-9]*(?:-[A-Z][A-Z0-9]*)*-\d{3}" },
+  "paths": {
+    "implementation+": ["orders/**", "billing/**"],
+    "contracts+": ["orders/contracts.py"],
+    "testSupport+": ["orders/tests/factories.py"]
+  },
+  "suites": [
+    {
+      "name": "unit",
+      "level": "unit",
+      "adapter": "vitest",
+      "dir": "frontend",
+      "run": "npx vitest run {files} --reporter=junit --outputFile={junit}",
+      "runAll": "npx vitest run --reporter=junit --outputFile={junit}",
+      "junit": ".spec-oracle/out/unit.xml",
+      "redAccept": "assertion",
+      "tests": ["frontend/src/**/*.test.ts"]
+    },
+    {
+      "name": "py",
+      "level": "integration",
+      "adapter": "pytest",
+      "run": "python -m pytest {files} --junitxml={junit} -q",
+      "runAll": "python -m pytest --junitxml={junit} -q",
+      "junit": ".spec-oracle/out/py.xml",
+      "redAccept": "assertion",
+      "tests": ["**/tests/**/*.py", "**/test_*.py", "!**/conftest.py"]
+    },
+    {
+      "name": "e2e",
+      "level": "e2e",
+      "adapter": "playwright",
+      "dir": "frontend",
+      "run": "npx playwright test {files} --reporter=junit --retries=0",
+      "env": { "PLAYWRIGHT_JUNIT_OUTPUT_FILE": "{junit}", "PLAYWRIGHT_JUNIT_OUTPUT_NAME": "{junit}" },
+      "junit": ".spec-oracle/out/e2e.xml",
+      "redAccept": "any-failure",
+      "tests": ["frontend/e2e/**/*.spec.ts"]
+    }
+  ],
+  "mutation": {
+    "dir": "frontend",
+    "command": "npx stryker run --mutate \"{changedLines}\"",
+    "include": ["frontend/src/**"],
+    "exclude": ["frontend/src/**/*.vue", "frontend/src/router/**"],
+    "report": { "format": "stryker", "path": "frontend/reports/mutation/mutation.json" },
+    "threshold": 80
+  },
+  "lint": { "dir": "frontend", "command": "npx eslint {files}" },
+  "isolation": { "default": "deny" },
+  "smells": { "disable": [], "severity": { "missing-id": "warn" } }
+}

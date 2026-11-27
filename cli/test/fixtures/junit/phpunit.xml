@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\OrderTest" file="tests/Feature/OrderTest.php" tests="3" assertions="2" errors="1" failures="1" skipped="0" time="0.100000">
+    <testcase name="test_cart_003_exactly_100_ships_free" file="tests/Feature/OrderTest.php" line="12" class="Tests\Feature\OrderTest" classname="Tests.Feature.OrderTest" assertions="1" time="0.050000">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\OrderTest::test_cart_003_exactly_100_ships_free
+Failed asserting that 490 is identical to 0.
+
+tests/Feature/OrderTest.php:20</failure>
+    </testcase>
+    <testcase name="test_cart_004_below_100_pays_shipping" file="tests/Feature/OrderTest.php" line="25" class="Tests\Feature\OrderTest" classname="Tests.Feature.OrderTest" assertions="1" time="0.010000"/>
+    <testcase name="test_cart_005_total" file="tests/Feature/OrderTest.php" line="40" class="Tests\Feature\OrderTest" classname="Tests.Feature.OrderTest" assertions="0" time="0.010000">
+      <error type="TypeError">Tests\Feature\OrderTest::test_cart_005_total
+TypeError: App\Pricing::total(): Return value must be of type int, null returned</error>
+    </testcase>
+  </testsuite>
+</testsuites>

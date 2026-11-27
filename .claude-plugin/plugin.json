@@ -1,0 +1,7 @@
+{
+  "name": "spec-oracle",
+  "version": "0.1.0",
+  "description": "Tests that verify the spec, not the implementation: acceptance criteria with literal examples, an isolated test author, red-before-green, locked tests, and a mutation gate on changed lines. Any stack: Vitest, Playwright, PHPUnit/Pest, pytest/Django, and others through adapters.",
+  "license": "MIT",
+  "keywords": ["testing", "tdd", "mutation-testing", "page-object", "e2e", "unit-tests", "playwright", "vitest", "phpunit", "pest", "pytest", "django", "laravel"]
+}

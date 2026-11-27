@@ -1,0 +1,18 @@
+{
+  "description": "spec-oracle: isolate the test-author subagent from the implementation, lock tests for the implementer and pom-author, keep the auditor read-only. Does nothing for the main session or other agents.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|NotebookRead|Grep|Glob|LS|Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell|Agent|Task|WebFetch|WebSearch|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/cli/spec-oracle.mjs", "hook"],
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

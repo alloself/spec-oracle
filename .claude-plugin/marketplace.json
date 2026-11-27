@@ -1,0 +1,12 @@
+{
+  "name": "spec-oracle",
+  "owner": { "name": "spec-oracle" },
+  "metadata": { "description": "spec-oracle testing skills, agents and gates" },
+  "plugins": [
+    {
+      "name": "spec-oracle",
+      "source": "./",
+      "description": "Tests that verify the spec, not the implementation: isolated test author, red-before-green, locked tests, mutation gate. Any stack."
+    }
+  ]
+}

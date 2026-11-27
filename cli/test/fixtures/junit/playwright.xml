@@ -1,0 +1,20 @@
+<testsuites id="" name="" tests="2" failures="2" skipped="0" errors="0" time="5.1">
+<testsuite name="checkout.spec.ts" timestamp="2026-11-28T10:00:00.000Z" hostname="chromium" tests="2" failures="2" skipped="0" time="5" errors="0">
+<testcase name="checkout › [CHK-004] paying creates a paid order with the cart total" classname="checkout.spec.ts" time="2.1">
+<failure message="checkout.spec.ts:10:7 [CHK-004] paying creates a paid order with the cart total" type="FAILURE">
+<![CDATA[  [chromium] › checkout.spec.ts:10:7 › checkout › [CHK-004] paying creates a paid order ──
+
+    Error: expect(locator).toHaveText(expected) failed
+    Expected: "79.20"
+    Received: "0.00"
+]]>
+</failure>
+</testcase>
+<testcase name="checkout › [CHK-005] declined card shows the decline message" classname="checkout.spec.ts" time="3">
+<failure message="checkout.spec.ts:20:7 [CHK-005] declined card shows the decline message" type="FAILURE">
+<![CDATA[    TimeoutError: locator.click: Timeout 5000ms exceeded.
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>

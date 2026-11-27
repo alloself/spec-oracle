@@ -1,0 +1,32 @@
+# spec-oracle gates for pull requests. Adjust the setup steps to your stack
+# (setup-php / setup-python / services: postgres …) before the gate steps.
+name: spec-oracle
+on:
+  pull_request:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the gates diff against the base branch
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # - install your project's dependencies here (npm ci / composer install / pip install …)
+
+      - name: Weak-test lint on changed tests
+        run: node .spec-oracle/bin/spec-oracle.mjs lint-tests --changed --base origin/${{ github.base_ref }} --severity error
+
+      - name: Traceability report (uncovered criteria, orphan tests)
+        run: node .spec-oracle/bin/spec-oracle.mjs trace
+
+      - name: Mutation gate on changed production lines
+        run: node .spec-oracle/bin/spec-oracle.mjs mutate --base origin/${{ github.base_ref }}
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spec-oracle-out
+          path: .spec-oracle/out/

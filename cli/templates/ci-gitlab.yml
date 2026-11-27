@@ -1,0 +1,22 @@
+# Include from .gitlab-ci.yml:
+#   include:
+#     - local: .spec-oracle/gitlab-ci.yml
+# Adjust the image and dependency installation to your stack.
+spec-oracle:
+  stage: test
+  image: node:22
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  variables:
+    GIT_DEPTH: "0"
+  before_script:
+    - git fetch origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+    # - install your project's dependencies here
+  script:
+    - node .spec-oracle/bin/spec-oracle.mjs lint-tests --changed --base "origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME" --severity error
+    - node .spec-oracle/bin/spec-oracle.mjs trace
+    - node .spec-oracle/bin/spec-oracle.mjs mutate --base "origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+  artifacts:
+    when: always
+    paths:
+      - .spec-oracle/out/

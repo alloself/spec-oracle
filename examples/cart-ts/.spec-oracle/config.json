@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "specSource": { "kind": "archcore" },
+  "base": "main",
+  "paths": {
+    "contracts+": ["src/contracts.ts"]
+  },
+  "suites": [
+    {
+      "name": "unit",
+      "level": "unit",
+      "adapter": "vitest",
+      "run": "npx vitest run {files} --reporter=junit --outputFile={junit}",
+      "runAll": "npx vitest run --reporter=junit --outputFile={junit}",
+      "junit": ".spec-oracle/out/unit.xml",
+      "redAccept": "assertion",
+      "tests": ["src/**/*.test.ts"]
+    }
+  ],
+  "mutation": {
+    "command": "npx stryker run --mutate \"{changedLines}\"",
+    "report": { "format": "stryker", "path": "reports/mutation/mutation.json" },
+    "threshold": 80
+  }
+}

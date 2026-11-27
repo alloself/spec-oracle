@@ -1,0 +1,4 @@
+node_modules/
+.spec-oracle/out/
+**/reports/
+**/.stryker-tmp/
