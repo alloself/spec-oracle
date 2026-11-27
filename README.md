@@ -59,7 +59,7 @@ For any other runner, `oracle-init` fills [adapters/_template.md](adapters/_temp
 ### Claude Code (plugin: skills + subagents + enforcing hooks)
 
 ```
-claude plugin marketplace add <path-or-git-url-of-this-repo>
+claude plugin marketplace add alloself/spec-oracle
 claude plugin install spec-oracle@spec-oracle
 ```
 
